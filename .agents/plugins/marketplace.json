@@ -1,0 +1,20 @@
+{
+  "name": "brain-behind-the-brain-antigravity",
+  "owner": {
+    "name": "Himanshu Tripathi",
+    "url": "https://github.com/himanshu5trpth"
+  },
+  "plugins": [
+    {
+      "name": "brain-behind-the-brain",
+      "source": ".",
+      "description": "Someone should be watching the agent. Neurosymbolic capability bouncer and runtime audit monitor.",
+      "version": "0.1.0",
+      "license": "MIT",
+      "skills": [
+        "./skills/brainwatch",
+        "./skills/brain-behind-the-brain"
+      ]
+    }
+  ]
+}

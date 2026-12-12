@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "brain-behind-the-brain"
+version = "0.1.0"
+description = "Neurosymbolic capability bouncer, digest-bound execution gate, and hash-chained audit monitor for tool-using AI agents."
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "Himanshu Tripathi"}
+]
+requires-python = ">=3.11"
+dependencies = []
+keywords = [
+    "neurosymbolic-ai",
+    "agent-skills",
+    "runtime-verification",
+    "capability-security",
+    "guardrails",
+    "mcp",
+    "json-ld"
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence"
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+brainwatch = "brainwatch_cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools]
+py-modules = ["brainwatch_cli"]

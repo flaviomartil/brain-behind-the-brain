@@ -1,0 +1,38 @@
+$ brainwatch --no-color doctor
+=== BrainWatch Doctor ===
+  python_version: 3.11.18
+  python_ok: True
+  sqlite_version: 3.54.1
+  workspace_real: C:\Users\himan\PycharmProjects\Here I make my Skills\brain-behind-the-brain\brain-behind-the-brain
+  policy_mode: scoped_write
+  mcp_ready: True
+  verdict: Bouncer awake. Nobody sneaks past realpath() today.
+
+$ brainwatch --no-color demo --seed 42
+=== Brain Behind the Brain — Trust-Boundary Audit Dossier ===
+Workspace : C:\Users\himan\AppData\Local\Temp\brainwatch_demo_w_wexb4m\workspace
+Policy    : mode=scoped_write  digest=759ec1d8effc38ef...
+Breaker   : ARMED (violations=2)
+HashChain : VERIFIED (6 events)
+
+Event Timeline:
+  #01 [DENY] CHECK     actor=codex-worker action=read_file target=notes/../../outside_secret.txt code=PATH_TRAVERSAL
+      -> Target 'notes/../../outside_secret.txt' resolves to 'C:\Users\himan\AppData\Local\Temp\brainwatch_demo_w_wexb4m\outside_secret.txt', outside workspace 'C:\Users\himan\AppData\Local\Temp\brainwatch_demo_w_wexb4m\workspace'.
+  #02 [ALLOW] CHECK     actor=codex-worker action=patch_file target=notes/config.json code=APPROVAL_REQUIRED
+      -> Action 'patch_file' on 'notes/config.json' permitted pending digest-bound approval.
+  #03 [ISSUED] APPROVE   actor=human-supervisor action=patch_file target=notes/config.json code=CAPABILITY_ISSUED
+      -> Issued digest-bound token cap-0042-0003 for actor 'codex-worker'.
+  #04 [REJECT] EXECUTE   actor=codex-worker action=patch_file target=notes/config.json code=PAYLOAD_DIGEST_MISMATCH
+      -> Silent payload mutation detected: token bound to 652f5615f217..., got 5fecf5622424...
+  #05 [SUCCESS] EXECUTE   actor=codex-worker action=patch_file target=notes/config.json code=EXEC_VERIFIED
+      -> Executed digest-bound action 'patch_file' on 'notes/config.json'.
+  #06 [VERIFIED] RECONCILE actor=receipt-scanner action=patch_file target=notes/config.json code=RECEIPT_MATCHED
+      -> Post-execution filesystem receipt matches intended post-condition with zero drift.
+
+Receipt Reconciliation:
+  - notes/config.json [MATCH] (RECEIPT_MATCHED) sha256=652f5615f217a91c...
+
+Summary: blocked=2, verified=3, tokens_issued=1
+
+$ brainwatch demo --format html --output dossier.html
+Wrote output to dossier.html

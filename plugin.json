@@ -1,0 +1,32 @@
+{
+  "name": "brain-behind-the-brain",
+  "version": "0.1.0",
+  "description": "Neurosymbolic capability bouncer, digest-bound execution gate, and hash-chained audit monitor for tool-using AI agents.",
+  "author": {
+    "name": "Himanshu Tripathi",
+    "url": "https://github.com/himanshu5trpth"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/himanshu5trpth/brain-behind-the-brain",
+  "repository": "https://github.com/himanshu5trpth/brain-behind-the-brain",
+  "keywords": [
+    "neurosymbolic-ai",
+    "runtime-verification",
+    "capability-security",
+    "guardrails",
+    "mcp"
+  ],
+  "skills": [
+    "./skills/brainwatch",
+    "./skills/brain-behind-the-brain"
+  ],
+  "mcpServers": {
+    "brainwatch": {
+      "command": "python",
+      "args": ["-m", "brainwatch_cli", "mcp"],
+      "env": {
+        "PYTHONPATH": "${CLAUDE_PLUGIN_ROOT}/src"
+      }
+    }
+  }
+}

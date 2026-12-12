@@ -1,0 +1,20 @@
+{
+  "name": "brain-behind-the-brain",
+  "version": "0.1.0",
+  "description": "Someone should be watching the agent. Neurosymbolic capability bouncer, HMAC-SHA256 digest-bound execution gate, and hash-chained audit monitor.",
+  "author": {
+    "name": "Himanshu Tripathi"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/himanshu5trpth/brain-behind-the-brain",
+  "skills": "./skills/",
+  "mcpServers": {
+    "brainwatch": {
+      "command": "python",
+      "args": ["-m", "brainwatch_cli", "mcp"],
+      "env": {
+        "PYTHONPATH": "${CLAUDE_PLUGIN_ROOT}/src"
+      }
+    }
+  }
+}

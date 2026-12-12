@@ -1,0 +1,9 @@
+#!/usr/bin/env sh
+set -eu
+ROOT_DIR="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
+export PYTHONPATH="${ROOT_DIR}/src${PYTHONPATH:+:${PYTHONPATH}}"
+if command -v python3 >/dev/null 2>&1; then
+  exec python3 -m brainwatch_cli "$@"
+else
+  exec python -m brainwatch_cli "$@"
+fi

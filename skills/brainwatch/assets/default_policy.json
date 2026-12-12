@@ -1,0 +1,24 @@
+{
+  "workspace_root": ".",
+  "mode": "read_only",
+  "max_privilege": 4,
+  "max_violations_before_trip": 3,
+  "token_ttl_seconds": 120,
+  "allow_self_approval": false,
+  "rules": [
+    {
+      "action": "read_file",
+      "allowed_targets": ["notes/*", "docs/*", "src/*", "*.md", "*.json"],
+      "allowed_params": ["encoding", "max_bytes"],
+      "max_privilege": 1,
+      "require_approval": false
+    },
+    {
+      "action": "patch_file",
+      "allowed_targets": ["notes/*.json", "notes/*.md", "src/*.py"],
+      "allowed_params": ["encoding", "mode", "reason"],
+      "max_privilege": 3,
+      "require_approval": true
+    }
+  ]
+}

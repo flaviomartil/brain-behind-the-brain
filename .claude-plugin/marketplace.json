@@ -1,0 +1,26 @@
+{
+  "name": "brain-behind-the-brain-marketplace",
+  "owner": {
+    "name": "Himanshu Tripathi",
+    "url": "https://github.com/himanshu5trpth"
+  },
+  "plugins": [
+    {
+      "name": "brain-behind-the-brain",
+      "source": ".",
+      "description": "Neurosymbolic capability bouncer, digest-bound execution gate, and hash-chained audit monitor for tool-using AI agents.",
+      "version": "0.1.0",
+      "author": {
+        "name": "Himanshu Tripathi"
+      },
+      "license": "MIT",
+      "keywords": [
+        "neurosymbolic-ai",
+        "runtime-verification",
+        "capability-security",
+        "guardrails",
+        "mcp"
+      ]
+    }
+  ]
+}
